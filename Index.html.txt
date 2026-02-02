@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Dearest Nishaa 💖</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+      max-width: 450px;
+      width: 90%;
+      z-index: 10;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #ff4d6d;
+      font-size: 2.2rem;
+    }
+
+    .subtext {
+      color: #777;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    #no {
+      background: #f0f0f0;
+      color: #888;
+      position: absolute;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .fade-in {
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="main-content">
+    <h1>Hi Nishaa! ✨</h1>
+    <p class="subtext">You’re the most special person in my life, and I have a question to ask you...</p>
+    
+    <div class="btn-container">
+      <button id="yes" onclick="yesClicked()">Will you be my Valentine?</button>
+      <button id="no">No 😜</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      // Moves the button randomly within a larger range
+      const x = Math.floor(Math.random() * 250) - 125;
+      const y = Math.floor(Math.random() * 250) - 125;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function yesClicked() {
+      // Trigger Beautiful Pink & White Confetti
+      const duration = 5 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 2,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#ff4d6d', '#ffffff', '#ff8fa3']
+        });
+        confetti({
+          particleCount: 2,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#ff4d6d', '#ffffff', '#ff8fa3']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+
+      // Update UI with Romantic Message for Nishaa
+      document.getElementById("main-content").innerHTML = `
+        <div class="fade-in">
+          <h1 style="font-size: 3rem;">💖 Yayyy! 💖</h1>
+          <div style="margin-top: 20px; line-height: 1.8; color: #444; font-size: 1.1rem;">
+            <p>Nishaa, you make every day feel like a beautiful adventure. 
+            I'm the luckiest person to have you by my side.</p>
+            <p><strong>I promise to keep making you smile!</strong></p>
+            <hr style="border: 0; border-top: 1px solid #ffe6eb; margin: 25px 0;">
+            <p style="color: #ff4d6d; font-weight: bold; font-size: 1.3rem;">Forever Yours, Krithh 🌹</p>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
